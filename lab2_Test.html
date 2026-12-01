@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Information</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        .product-card {
+            background: white;
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            border: 2px solid gray;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        #product-name {
+            color: darkgreen;
+        }
+
+        img {
+            width: 200px;
+            display: block;
+            margin: auto;
+        }
+
+        .price {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .product-card {
+                width: 100%;
+            }
+
+            img {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Product Information</h1>
+
+    <div class="product-card">
+
+        <h2 id="product-name">Wireless Mouse</h2>
+
+        <img src="img/6516287_sd.avif">
+
+        <p>Wireless Mouse is a useful computer accessory
+        for smooth and comfortable computer operation.</p>
+
+        <p class="price">Price: ₹800</p>
+
+        <h3>Product Features</h3>
+
+        <ul>
+            <li>Wireless connectivity</li>
+            <li>Comfortable design</li>
+            <li>Long battery life</li>
+        </ul>
+
+        <section>
+            <h3>Category</h3>
+            <p>Computer Accessories</p>
+        </section>
+
+        <label for="quantity">Enter Quantity:</label>
+
+        <input type="number" id="quantity" min="1" value="1">
+
+        <button onclick="calculatePrice()">
+            Calculate Price
+        </button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+    <script>
+        function calculatePrice() {
+            let quantity = document.getElementById("quantity").value;
+
+            let price = 800;
+
+            if (quantity < 1 || quantity == "") {
+                document.getElementById("result").innerHTML =
+                    "Please enter a valid quantity";
+            }
+            else {
+                let total = price * quantity;
+
+                document.getElementById("result").innerHTML =
+                    "Total Price: ₹" + total;
+            }
+        }
+    </script>
+
+</body>
+</html>
